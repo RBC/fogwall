@@ -14,10 +14,10 @@ buildscript {
 }
 
 plugins {
-    id 'com.diffplug.spotless' version '8.11.0' apply false
+    id 'com.diffplug.spotless' version '8.12.0' apply false
     id 'org.cyclonedx.bom' version '3.6.1'
     id 'com.github.node-gradle.node' version '7.1.0' apply false
-    id 'com.github.jk1.dependency-license-report' version '3.1.5' apply false
+    id 'com.github.jk1.dependency-license-report' version '3.1.6' apply false
 }
 
 ext {
@@ -42,10 +42,10 @@ ext {
     // Database
     hikariVersion = '7.1.0'
     h2Version = '2.5.252'
-    postgresVersion = '42.7.14'
+    postgresVersion = '42.7.15'
     mysqlVersion = '26.10.0'
     mariadbVersion = '4.0.0'
-    mongoVersion = '5.15.0'
+    mongoVersion = '5.16.0'
 
     // Jackson
     jacksonBomVersion = '3.3.0'
@@ -79,7 +79,7 @@ ext {
     // Testing
     junitVersion = '6.1.3'
     junitPlatformVersion = '6.1.0'
-    mockitoVersion = '5.24.0'
+    mockitoVersion = '5.25.0'
     testContainersVersion = '2.0.5'
 
     // Gitleaks (bundled binary)
@@ -87,7 +87,7 @@ ext {
 
     // OpenAPI spec generation
     swaggerCoreVersion = '2.2.56'
-    swaggerUiVersion = '5.35.1'
+    swaggerUiVersion = '5.36.0'
 
     // OpenTelemetry
     opentelemetryBomVersion = '1.67.0'
