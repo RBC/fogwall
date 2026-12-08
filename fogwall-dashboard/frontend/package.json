@@ -19,28 +19,28 @@
     "license-report": "license-checker-rseidelsohn --production --excludePrivatePackages --json --out notices/npm-licenses.json --files notices/npm-license-files"
   },
   "dependencies": {
-    "diff2html": "^3.4.56",
+    "diff2html": "^3.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^8.5.1"
+    "react-router": "^8.5.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "eslint": "^10.14.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.5.7",
-    "globals": "^17.14.0",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
     "license-checker-rseidelsohn": "^5.0.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4.2.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.2",
-    "vite": "^8.3.8"
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1"
   }
 }
