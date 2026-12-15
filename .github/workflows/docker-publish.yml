@@ -83,6 +83,12 @@ jobs:
           fi
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
+      # The Dockerfile's apt upgrade layer is cached by its instruction text, so a fix Ubuntu publishes later is
+      # never picked up. Passing the ISO week as a build arg expires that layer once a week.
+      - name: Compute apt refresh window
+        id: apt
+        run: echo "window=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+
       - name: Extract metadata
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # ratchet:docker/metadata-action@v6
@@ -104,6 +110,7 @@ jobs:
           target: ${{ matrix.name }}
           build-args: |
             BUILD_COMMIT=${{ github.sha }}
+            APT_REFRESH=${{ steps.apt.outputs.window }}
           platforms: ${{ github.event_name == 'pull_request' && 'linux/amd64' || 'linux/amd64,linux/arm64' }}
           push: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
           # A pull request's image is never pushed; it is written to the runner as an OCI archive and scanned below.
