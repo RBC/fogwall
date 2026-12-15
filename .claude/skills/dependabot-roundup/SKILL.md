@@ -33,7 +33,7 @@ or internal hostnames into the repo.
    earlier fetches look like live branches.
 
    ```bash
-   git fetch -q --prune origin 'refs/heads/dependabot/*:refs/remotes/origin/dependabot/*' origin main
+   git fetch -q --prune origin 'refs/heads/dependabot/*:refs/remotes/origin/dependabot/*' main
    git for-each-ref --sort=creatordate --format='%(refname:strip=3)' refs/remotes/origin/dependabot
    ```
 
