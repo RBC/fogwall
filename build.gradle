@@ -1,7 +1,7 @@
 buildscript {
     configurations.configureEach {
         resolutionStrategy {
-            force 'org.codehaus.plexus:plexus-utils:3.6.4'
+            force 'org.codehaus.plexus:plexus-utils:3.7.0'
             force 'org.bouncycastle:bcpg-jdk18on:1.87'
             // Jackson 2.x on the *plugin* classpath (gradle-node-plugin, cyclonedx-gradle-plugin).
             // The runtime pin in the subprojects eachDependency table does not reach this
@@ -26,10 +26,10 @@ ext {
     pmdVersion = '7.27.0'
 
     // JGit
-    jgitVersion = '7.8.1.202611041320-r'
+    jgitVersion = '8.0.0.202612020050-r'
 
     // HTTP
-    apacheHttpClientVersion = '5.6.5'
+    apacheHttpClientVersion = '5.6.6'
 
     // Jetty / Servlet
     jettyVersion = '12.1.16'
@@ -45,7 +45,7 @@ ext {
     postgresVersion = '42.7.15'
     mysqlVersion = '26.10.0'
     mariadbVersion = '4.0.0'
-    mongoVersion = '5.16.0'
+    mongoVersion = '5.17.0'
 
     // Jackson
     jacksonBomVersion = '3.3.0'

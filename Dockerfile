@@ -68,13 +68,17 @@ RUN sed -i \
 FROM docker.io/eclipse-temurin:25-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd AS server
 
 # Packages to upgrade beyond what the base image ships, space-separated. Patches CVEs that are fixed in Ubuntu's
-# repos but not yet in the upstream temurin rebuild. Changing the value re-runs the layer; clear it once the base
-# image catches up.
-ARG SECURITY_UPGRADE_PKGS="apt libapt-pkg6.0t64"
+# repos but not yet in the upstream temurin rebuild. Changing the value re-runs the layer; prune it once the base
+# image catches up. The step stays in place; an empty list makes it a no-op.
+ARG SECURITY_UPGRADE_PKGS="libc6 libc-bin locales"
+# Changes weekly in CI (docker-publish.yml) so the layer below is rebuilt against the current Ubuntu archive instead
+# of being served from the build cache, which would skip the upgrade even after a fix is published.
+ARG APT_REFRESH=none
 
 WORKDIR /app
 
-RUN apt-get update \
+RUN echo "apt refresh window: ${APT_REFRESH}" \
+    && apt-get update \
     && apt-get install -y --no-install-recommends git \
     && if [ -n "${SECURITY_UPGRADE_PKGS}" ]; then \
          apt-get install -y --only-upgrade ${SECURITY_UPGRADE_PKGS}; \
@@ -115,12 +119,14 @@ ENTRYPOINT ["/app/bin/fogwall-server"]
 # ── Runtime stage: dashboard (default) ──────────────────────────────────────────
 FROM docker.io/eclipse-temurin:25-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd AS dashboard
 
-# See the server stage: packages to upgrade beyond what the base image ships.
-ARG SECURITY_UPGRADE_PKGS="apt libapt-pkg6.0t64"
+# See the server stage: packages to upgrade beyond what the base image ships, and the weekly cache refresh.
+ARG SECURITY_UPGRADE_PKGS="libc6 libc-bin locales"
+ARG APT_REFRESH=none
 
 WORKDIR /app
 
-RUN apt-get update \
+RUN echo "apt refresh window: ${APT_REFRESH}" \
+    && apt-get update \
     && apt-get install -y --no-install-recommends git \
     && if [ -n "${SECURITY_UPGRADE_PKGS}" ]; then \
          apt-get install -y --only-upgrade ${SECURITY_UPGRADE_PKGS}; \
