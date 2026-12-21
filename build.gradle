@@ -7,8 +7,8 @@ buildscript {
             // The runtime pin in the subprojects eachDependency table does not reach this
             // configuration, and the dependency graph submitted to GitHub includes it.
             // CVE fix: GHSA-r7wm-3cxj-wff9, GHSA-5gvw-p9qm-jgwh, GHSA-5jmj-h7xm-6q6v, GHSA-cxp5-3px4-pw24, GHSA-wv8q-qhhj-9h54
-            force 'com.fasterxml.jackson.core:jackson-core:2.23.0'
-            force 'com.fasterxml.jackson.core:jackson-databind:2.23.0'
+            force 'com.fasterxml.jackson.core:jackson-core:2.23.1'
+            force 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
         }
     }
 }
@@ -29,7 +29,7 @@ ext {
     jgitVersion = '8.0.0.202612020050-r'
 
     // HTTP
-    apacheHttpClientVersion = '5.6.6'
+    apacheHttpClientVersion = '5.7'
 
     // Jetty / Servlet
     jettyVersion = '12.1.16'
@@ -48,7 +48,7 @@ ext {
     mongoVersion = '5.17.0'
 
     // Jackson
-    jacksonBomVersion = '3.3.0'
+    jacksonBomVersion = '3.3.1'
 
     // GraphQL (SCM API proxy — parses GraphQL request bodies for AST-based mutation allowlisting)
     // A dated master build from Maven Central: 26.1, the latest release, shades Guava 32.1.2 (GHSA-xxph-c9ww-hj94),
@@ -56,8 +56,8 @@ ext {
     graphqlJavaVersion = '0.0.0-2026-10-30T21-03-17-dde9ebd'
 
     // Spring
-    springVersion = '7.1.0'
-    springSecurityVersion = '7.2.0'
+    springVersion = '7.1.1'
+    springSecurityVersion = '7.2.1'
     springSessionVersion = '4.2.0'
     lettuceVersion = '7.8.0.RELEASE'
 
@@ -71,7 +71,7 @@ ext {
     bouncyCastleVersion = '1.87'
 
     // Apache MINA SSHD
-    minaSshdVersion = '2.20.1'
+    minaSshdVersion = '2.21.0'
 
     // Lombok
     lombokVersion = '1.18.48'
